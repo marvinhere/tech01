@@ -1,11 +1,16 @@
-#ifndef SIMPLE_IO_H
-#define SIMPLE_IO_H
+
+#ifndef TECH01_H
+#define TECH01_H
 
 #include <iostream>
 #include <sstream>
 #include <string>
 
-// Read text including spaces
+// ========================================
+// TECH01 - Biblioteca de entrada y salida
+// ========================================
+
+// Leer texto incluyendo espacios
 inline std::string getText(const std::string& mensaje = "") {
     std::cout << mensaje;
     std::string texto;
@@ -13,7 +18,7 @@ inline std::string getText(const std::string& mensaje = "") {
     return texto;
 }
 
-// Read integers
+// Leer numeros enteros
 inline int getInt(const std::string& mensaje = "") {
     while (true) {
         std::string entrada = getText(mensaje);
@@ -21,14 +26,15 @@ inline int getInt(const std::string& mensaje = "") {
         int valor;
         char extra;
 
-        if ((flujo >> valor) && !(flujo >> extra))
+        if ((flujo >> valor) && !(flujo >> extra)) {
             return valor;
+        }
 
-        std::cout << "Enter a valid integer.\n";
+        std::cout << "Ingrese un numero entero valido.\n";
     }
 }
 
-// Read decimal numbers
+// Leer numeros decimales
 inline float getFloat(const std::string& mensaje = "") {
     while (true) {
         std::string entrada = getText(mensaje);
@@ -36,15 +42,16 @@ inline float getFloat(const std::string& mensaje = "") {
         float valor;
         char extra;
 
-        if ((flujo >> valor) && !(flujo >> extra))
+        if ((flujo >> valor) && !(flujo >> extra)) {
             return valor;
+        }
 
-        std::cout << "Enter a valid decimal number.\n";
+        std::cout << "Ingrese un numero decimal valido.\n";
     }
 }
 
-// Display one or more values
-// Add a newline at the end
+// Imprimir uno o varios valores
+// Agrega un salto de linea al finalizar
 template <typename... Args>
 inline void print(const Args&... args) {
     using expandir = int[];
@@ -52,4 +59,4 @@ inline void print(const Args&... args) {
     std::cout << '\n';
 }
 
-#endif
+#endif // TECH01_H
